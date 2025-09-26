@@ -3,7 +3,7 @@
 dev:
 	@echo "Starting backend (uvicorn) and frontend (vite)..."
 	@npx --yes concurrently -n BACKEND,FRONTEND -c green,cyan \
-		"bash -lc 'source .venv/bin/activate && PYTHONPATH=backend python -m uvicorn app.main:app --reload --port 8000'" \
+		"python -m uvicorn app.main:app --reload --port 8000 --app-dir backend" \
 		"npm --prefix frontend run dev"
 
 test:
@@ -24,5 +24,3 @@ clean:
 	@echo "Cleaning project..."
 	@rm -rf frontend/node_modules frontend/dist .venv .pytest_cache
 	@find backend -type d -name __pycache__ -prune -exec rm -rf {} +
-
-
